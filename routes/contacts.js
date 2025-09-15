@@ -3,8 +3,10 @@ const contactController = require('../controllers/contactController')
 
 router.get('/', contactController.getAllContacts);
 router.post('/', contactController.createContact);
-router.get('/:id', contactController.getContactId);
 router.post('/seed', contactController.seedData);
+router.get('/:id', contactController.getContactId);
+router.put('/:id',contactController.updateContact);
+router.delete('/:id', contactController.deleteContact);
 
 module.exports = router;
 

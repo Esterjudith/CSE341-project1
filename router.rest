@@ -1,0 +1,27 @@
+GET http://localhost:3000/contacts
+
+### Get contact by ID
+GET http://localhost:3000/contacts/68bf94ca7cbbff190cc9ded4
+
+### Add new contact
+POST http://localhost:3000/contacts
+Content-Type: application/json
+
+{
+    "firstName": "John",
+    "lastName": "Doe",  
+    "email": "jd@email.com",
+    "favoriteColor": "blue",
+    "birthday": "01/01/2000"
+}
+### Update contact by ID
+PUT http://localhost:3000/contacts/68bf94ca7cbbff190cc9ded4
+Content-Type: application/json
+
+{    
+    "favoriteColor": "Purple"  
+}
+
+### Delete contact by ID
+DELETE http://localhost:3000/contacts/68c77f4707283a0c990f9114
+
