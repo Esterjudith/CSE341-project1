@@ -9,7 +9,7 @@ const contactsRoute = require('./routes/contacts');
 const connectDB = require('./DB/connection');
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
-app.use(express.json({extended:false}));
+app.use(express.json());
 app.use(cors())
 
 // Route

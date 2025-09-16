@@ -11,6 +11,18 @@ const getAllContacts = async (req, res) => {
 };
 const createContact = async (req,res) => {
     //#swagger.tags=['Contacts']
+      /* #swagger.parameters['obj'] = {
+        in: 'body',
+        description: 'Contact data to update',
+        required: true,
+        schema: {
+          $firstName: "Jane",
+          $lastName: "Doe",
+          $email: "janedoe@email.com",
+          favoriteColor: "Green",
+          birthday: "2000-01-01"
+        }
+  } */
     try{
         const contact = new Contact(req.body);
         await contact.save();
@@ -54,6 +66,18 @@ const seedData = async(req, res) => {
 
 const updateContact = async(req,res) => {
     //#swagger.tags=['Contacts']
+    /* #swagger.parameters['obj'] = {
+        in: 'body',
+        description: 'Contact data to update',
+        required: true,
+        schema: {
+          $firstName: "Jane",
+          $lastName: "Doe",
+          $email: "janedoe@email.com",
+          favoriteColor: "Green",
+          birthday: "2000-01-01"
+        }
+  } */
     const { id } = req.params;
     try {
         const contact = await Contact.findByIdAndUpdate(id, req.body, {
